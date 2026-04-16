@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-geist-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-geist-mono: "SFMono-Regular", "Menlo", monospace;
+}
+
+body {
+  @apply bg-cream text-ink antialiased;
+}
+
+.hero-grid {
+  background-size: 28px 28px;
+}

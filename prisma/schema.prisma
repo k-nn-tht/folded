@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SourcePlatform {
+  instagram
+}
+
+enum ImportStatus {
+  queued
+  extracting
+  normalizing
+  review_needed
+  failed
+  complete
+}
+
+model ImportJob {
+  id                   String         @id @default(cuid())
+  userId               String
+  sourceUrl            String
+  sourcePlatform       SourcePlatform
+  status               ImportStatus   @default(queued)
+  extractorProvider    String
+  extractedText        String?
+  extractionConfidence Float?
+  warnings             String[]
+  errorMessage         String?
+  statusTimeline       Json?
+  recipe               Recipe?
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([status])
+}
+
+model Recipe {
+  id                   String         @id @default(cuid())
+  userId               String
+  importJobId          String         @unique
+  importJob            ImportJob      @relation(fields: [importJobId], references: [id], onDelete: Cascade)
+  sourceUrl            String
+  sourcePlatform       SourcePlatform
+  title                String
+  description          String?
+  servings             Int
+  notes                String[]
+  extractionConfidence Float
+  warnings             String[]
+  rawExtractedText     String
+  ingredients          Ingredient[]
+  steps                Step[]
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([userId, updatedAt(sort: Desc)])
+}
+
+model Ingredient {
+  id                String   @id @default(cuid())
+  recipeId          String
+  recipe            Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  sortOrder         Int
+  quantity          String?
+  unit              String?
+  ingredientName    String
+  preparationNote   String?
+  optional          Boolean  @default(false)
+  confidence        Float?
+  warnings          String[]
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([recipeId, sortOrder])
+}
+
+model Step {
+  id           String   @id @default(cuid())
+  recipeId     String
+  recipe       Recipe   @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  stepNumber   Int
+  instruction  String
+  confidence   Float?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([recipeId, stepNumber])
+}
