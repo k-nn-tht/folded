@@ -10,12 +10,12 @@ export default async function RecipeReviewPage({
   params,
   searchParams
 }: {
-  params: { id: string };
-  searchParams: { scaledFrom?: string; scaledTo?: string; warnings?: string };
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ scaledFrom?: string; scaledTo?: string; warnings?: string }>;
 }) {
   const userId = await requireUserId();
-  const { id } = params;
-  const query = searchParams;
+  const { id } = await params;
+  const query = await searchParams;
   const recipe = await getRecipeById(id, userId);
   const scalingWarnings = query.warnings ? decodeURIComponent(query.warnings).split("|").filter(Boolean) : [];
 

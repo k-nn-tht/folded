@@ -6,7 +6,7 @@ import { RecipeValidator } from "@/services/import/recipe-validator";
 import type { ReelExtractor } from "@/services/import/types";
 
 export function getInstagramExtractor(): ReelExtractor {
-  return env.RECIPELENS_EXTRACTOR_PROVIDER === "placeholder"
+  return env.FOLDED_EXTRACTOR_PROVIDER === "placeholder"
     ? new PlaceholderInstagramExtractor()
     : new MockInstagramExtractor();
 }

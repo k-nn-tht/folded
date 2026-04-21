@@ -6,9 +6,9 @@ import { Card } from "@/components/ui/card";
 import { getImportJobById } from "@/db/repositories/import-jobs";
 import { requireUserId } from "@/lib/auth";
 
-export default async function ImportJobPage({ params }: { params: { id: string } }) {
+export default async function ImportJobPage({ params }: { params: Promise<{ id: string }> }) {
   const userId = await requireUserId();
-  const { id } = params;
+  const { id } = await params;
   const job = await getImportJobById(id, userId);
 
   return (

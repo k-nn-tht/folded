@@ -1,6 +1,6 @@
-# RecipeLens
+# Folded
 
-RecipeLens is a production-style MVP boilerplate for turning Instagram Reels into clean, structured, editable recipes.
+Folded is a production-style MVP boilerplate for turning Instagram Reels into clean, structured, editable recipes.
 
 ## Stack
 
@@ -54,8 +54,8 @@ npm run dev
 
 ## Environment notes
 
-- `RECIPELENS_EXTRACTOR_PROVIDER=mock` keeps the app fully functional without external ingestion services.
-- `RECIPELENS_EXTRACTOR_PROVIDER=placeholder` uses a stub provider with explicit TODO markers for a future Instagram extraction integration.
+- `FOLDED_EXTRACTOR_PROVIDER=mock` keeps the app fully functional without external ingestion services.
+- `FOLDED_EXTRACTOR_PROVIDER=placeholder` uses a stub provider with explicit TODO markers for a future Instagram extraction integration.
 
 ## Auth notes
 

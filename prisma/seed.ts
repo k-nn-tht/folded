@@ -3,7 +3,7 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  const demoUserId = "user_demo_recipelens";
+  const demoUserId = "user_demo_folded";
 
   await prisma.step.deleteMany();
   await prisma.ingredient.deleteMany();
@@ -110,7 +110,7 @@ async function main() {
     }
   });
 
-  console.log(`Seeded RecipeLens demo data. Primary import job: ${importJob.id}`);
+  console.log(`Seeded Folded demo data. Primary import job: ${importJob.id}`);
 }
 
 main()

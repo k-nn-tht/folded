@@ -9,7 +9,7 @@ const features = [
   {
     eyebrow: "Import",
     title: "Paste an Instagram Reel URL",
-    description: "RecipeLens routes the Reel through a configurable extraction pipeline instead of hiding ingestion logic inside components."
+    description: "Folded routes the Reel through a configurable extraction pipeline instead of hiding ingestion logic inside components."
   },
   {
     eyebrow: "Edit",
@@ -33,7 +33,7 @@ export default function LandingPage() {
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-ink">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-moss text-cream">RL</span>
-            RecipeLens
+            Folded
           </div>
 
           <div className="flex items-center gap-3">
@@ -59,7 +59,7 @@ export default function LandingPage() {
               Turn Instagram Reels into clean recipes you can trust and edit.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate">
-              RecipeLens ingests messy short-form recipe content, normalizes it into structured recipe data, and keeps the review step in human hands.
+              Folded ingests messy short-form recipe content, normalizes it into structured recipe data, and keeps the review step in human hands.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <SignedOut>

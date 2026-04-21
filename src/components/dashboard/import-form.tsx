@@ -37,7 +37,7 @@ export function ImportForm() {
         <SubmitButton />
       </div>
       <p className="text-sm text-slate">
-        Mock mode is fully wired end to end. Swap providers later via `RECIPELENS_EXTRACTOR_PROVIDER`.
+        Mock mode is fully wired end to end. Swap providers later via `FOLDED_EXTRACTOR_PROVIDER`.
       </p>
       {state.error ? <p className="text-sm text-red-600">{state.error}</p> : null}
     </form>

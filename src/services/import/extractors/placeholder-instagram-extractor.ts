@@ -1,9 +1,9 @@
-import type { ReelExtractor } from "@/services/import/types";
+import type { ExtractedReelPayload, ReelExtractor } from "@/services/import/types";
 
 export class PlaceholderInstagramExtractor implements ReelExtractor {
   readonly provider = "placeholder";
 
-  async extract(sourceUrl: string) {
+  async extract(sourceUrl: string): Promise<ExtractedReelPayload> {
     void sourceUrl;
 
     throw new Error(
